@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Admin Panel{% endblock %}
+{% block content %}
+
+<div class="card-title">// administration</div>
+<h1 style="margin-bottom:1.75rem;">Admin Panel</h1>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.25rem;">
+  <div class="card">
+    <div class="card-title">// session</div>
+    <div style="font-size:.8rem; color:var(--muted); margin-bottom:.3rem;">Logged in as</div>
+    <div style="font-family:var(--mono); color:var(--accent);">{{ user }}</div>
+    <hr>
+    <div style="font-size:.8rem; color:var(--muted); margin-bottom:.3rem;">Role</div>
+    <div style="font-family:var(--mono); color:var(--accent);">administrator</div>
+  </div>
+  <div class="card">
+    <div class="card-title">// platform</div>
+    <div style="font-size:.8rem; color:var(--muted); margin-bottom:.3rem;">Site name</div>
+    <div style="font-family:var(--mono); color:#e2e8f0;">DevForge</div>
+    <hr>
+    <div style="font-size:.8rem; color:var(--muted); margin-bottom:.3rem;">Platform type</div>
+    <div style="font-family:var(--mono); color:#e2e8f0;">Developer portal</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">// announcement banner editor</div>
+  <h2>Site-wide Banner</h2>
+  <p style="color:var(--muted); margin-bottom:1.1rem;">
+    Edit the HTML/template source for the announcement banner displayed to all users.
+    Changes take effect immediately on render.
+  </p>
+
+  <form method="post" action="/admin">
+    <div class="field">
+      <label for="banner_src">Banner template source</label>
+      <textarea id="banner_src" name="banner_src"
+                rows="10" spellcheck="false">{{ banner_src }}</textarea>
+    </div>
+    <div style="display:flex; gap:.75rem;">
+      <button class="btn btn-primary" type="submit">Save &amp; Render</button>
+    </div>
+  </form>
+
+  {% if rendered is not none %}
+    <hr>
+    <div class="card-title">// rendered output</div>
+    <div class="terminal">{{ rendered | safe }}</div>
+  {% endif %}
+</div>
+
+{% endblock %}

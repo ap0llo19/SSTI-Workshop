@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Developer Portfolio Platform{% endblock %}
+{% block content %}
+
+<div style="text-align:center; padding: 3.5rem 0 2rem;">
+  <h1 style="font-size:2.4rem; margin-bottom:.6rem;">Build your developer profile.</h1>
+  <p style="color:var(--muted); font-size:1.05rem; max-width:480px; margin:0 auto 2rem;">
+    DevForge helps developers showcase projects, share write-ups, and connect with the community.
+  </p>
+  <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+    <a class="btn btn-primary" href="/register">Get started — it's free</a>
+    <a class="btn btn-ghost" href="/login">Sign in</a>
+  </div>
+</div>
+
+<div class="stat-row">
+  <div class="stat"><div class="stat-val">12,400+</div><div class="stat-lbl">Developers</div></div>
+  <div class="stat"><div class="stat-val">38,000+</div><div class="stat-lbl">Projects shared</div></div>
+  <div class="stat"><div class="stat-val">99.9%</div><div class="stat-lbl">Uptime SLA</div></div>
+  <div class="stat"><div class="stat-val">v2.1</div><div class="stat-lbl">Platform version</div></div>
+</div>
+
+<div class="feature-grid">
+  <div class="feature-card">
+    <div class="feature-icon">&#128196;</div>
+    <div class="feature-title">Portfolio Pages</div>
+    <div class="feature-desc">Publish a public profile with your projects, tech stack, and links.</div>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">&#128279;</div>
+    <div class="feature-title">Project Showcase</div>
+    <div class="feature-desc">Link repos, add screenshots, and write project descriptions.</div>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon">&#128172;</div>
+    <div class="feature-title">Dev Community</div>
+    <div class="feature-desc">Follow other developers, comment on projects, and collaborate.</div>
+  </div>
+</div>
+
+{% endblock %}

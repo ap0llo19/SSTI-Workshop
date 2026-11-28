@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+
+<div class="card-title">// developer dashboard</div>
+<h1 style="margin-bottom:1.75rem;">Hello, {{ user }}</h1>
+
+<div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1.25rem;">
+  <div class="card">
+    <div class="card-title">// account</div>
+    <div style="font-size:.8rem; color:var(--muted); margin-bottom:.3rem;">Username</div>
+    <div style="font-family:var(--mono); color:#e2e8f0;">{{ user }}</div>
+    <hr>
+    <div style="font-size:.8rem; color:var(--muted); margin-bottom:.3rem;">Member since</div>
+    <div style="font-family:var(--mono); color:var(--muted);">2025-01-14</div>
+  </div>
+  <div class="card">
+    <div class="card-title">// stats</div>
+    <div style="font-size:.8rem; color:var(--muted); margin-bottom:.3rem;">Projects</div>
+    <div style="font-family:var(--mono); color:#e2e8f0;">0</div>
+    <hr>
+    <div style="font-size:.8rem; color:var(--muted); margin-bottom:.3rem;">Profile views</div>
+    <div style="font-family:var(--mono); color:#e2e8f0;">0</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">// profile settings</div>
+  <h2>Display Name</h2>
+  <p style="color:var(--muted); margin-bottom:1.1rem;">
+    Choose a display name for your public profile. It will appear on your portfolio page and project cards.
+  </p>
+
+  <form method="post" action="/dashboard">
+    <div class="field">
+      <label for="display_name">Display name</label>
+      <input type="text" id="display_name" name="display_name"
+             placeholder="Your display name"
+             maxlength="{{ limit }}"
+             autocomplete="off">
+      <div class="input-hint">Max {{ limit }} characters.</div>
+    </div>
+    <button class="btn btn-primary" type="submit">Preview</button>
+  </form>
+
+  {% if error %}
+    <p class="inline-error" style="margin-top:.75rem;">{{ error }}</p>
+  {% endif %}
+
+  {% if preview is not none %}
+    <hr>
+    <div class="card-title">// preview</div>
+    <div>{{ preview | safe }}</div>
+  {% endif %}
+</div>
+
+{% endblock %}
