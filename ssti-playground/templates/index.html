@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SSTI Workshop</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <main>
+    <h1>SSTI Workshop</h1>
+    <form method="post" action="/" autocomplete="off">
+      <label for="template">Input</label>
+      <textarea id="template" name="template" rows="5" spellcheck="false" autofocus>{{ source }}</textarea>
+
+      <div class="actions">
+        <button type="submit" name="mode" value="vulnerable">Submit (Vulnerable)</button>
+        <button type="submit" name="mode" value="safe">Submit (Safe)</button>
+        <button type="button" id="clear">Clear</button>
+      </div>
+
+      <label for="output">Output</label>
+      <textarea id="output" rows="9" readonly spellcheck="false" aria-live="polite">{{ output }}</textarea>
+    </form>
+  </main>
+</body>
+</html>
